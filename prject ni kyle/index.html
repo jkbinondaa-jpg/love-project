@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Love 💖</title>
+  <style>
+   body {
+  margin: 0;
+  background: #C8A2C8; /* starts lilac */
+  color: white;
+  text-align: center;
+  font-family: Arial;
+  overflow: hidden;
+  transition: background 1s;
+}
+
+    #title {
+      margin-top: 100px;
+      cursor: pointer;
+    }
+
+    #loveContainer {
+      margin-top: 30px;
+    }
+
+    #loveContainer h2 {
+      font-size: 40px;
+      color: rgb(180, 58, 241);
+      text-shadow: 0 0 20px rgb(217, 59, 253);
+      animation: glow 2s infinite alternate;
+    }
+
+    #lovePhoto {
+      width: 300px;
+      margin-top: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgb(221, 47, 248);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgb(175, 41, 232); }
+      to { text-shadow: 0 0 30px rgb(195, 59, 241); }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-500px) rotate(360deg); opacity: 0; }
+    }
+
+    /* Firework particle */
+    .firework {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      animation: explode 0.8s forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: scale(1) translate(0,0); opacity: 1; }
+      100% { transform: scale(5) translate(0,-50px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="title" onclick="activateLoveMode()">Click me 💕</h1>
+
+  <div id="loveContainer" class="hidden">
+    <h2>I love you forever 💖</h2>
+    <img id="lovePhoto" src="images/photo1.jpg">
+  </div>
+
+  <!-- Audio files -->
+  <audio id="music" src="audio/music.mp3"></audio>
+  
+  <script>
+    let loveModeActive = false;
+
+    const photos = [
+      "images/photo1.jpg",
+      "images/photo2.jpg",
+      "images/photo3.jpg",
+      "images/photo4.jpg",
+      "images/photo5.jpg",
+      "images/photo6.jpg"
+    ];
+    let currentPhoto = 0;
+
+    function activateLoveMode() {
+      if (loveModeActive) return;
+      loveModeActive = true;
+
+      // Change background to lilac
+      document.body.style.background = "lilac";
+
+      // Show love message and first photo
+      const container = document.getElementById("loveContainer");
+      container.classList.remove("hidden");
+      document.getElementById("lovePhoto").src = photos[0];
+
+      // Cycle photos every 2 seconds
+      setInterval(() => {
+        currentPhoto = (currentPhoto + 1) % photos.length;
+        document.getElementById("lovePhoto").src = photos[currentPhoto];
+      }, 2000);
+
+      // Play music & voice
+      const music = document.getElementById("music");
+      const voice = document.getElementById("voice");
+      if (music) music.play().catch(() => console.log("Click first to enable music!"));
+      if (voice) voice.play().catch(() => console.log("Click first to enable voice!"));
+
+      // Start hearts and fireworks
+      createHearts();
+      createFireworks();
+    }
+
+    function createHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "absolute";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = "100%";
+        heart.style.fontSize = "30px";
+        heart.style.animation = "float 4s linear";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }, 300);
+    }
+
+    function createFireworks() {
+      setInterval(() => {
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight / 2;
+        for (let i = 0; i < 8; i++) {
+          const firework = document.createElement("div");
+          firework.className = "firework";
+          firework.style.left = x + "px";
+          firework.style.top = y + "px";
+          const hue = Math.random() * 360;
+          firework.style.background = `hsl(${hue}, 100%, 50%)`;
+          firework.style.boxShadow = `0 0 10px hsl(${hue}, 100%, 50%)`;
+          firework.style.transform = `rotate(${Math.random()*360}deg)`;
+          document.body.appendChild(firework);
+          setTimeout(() => firework.remove(), 800);
+        }
+      }, 500);
+    }
+  </script>
+</body>
+</html>

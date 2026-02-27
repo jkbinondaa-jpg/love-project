@@ -1,0 +1,24 @@
+body {
+  margin: 0;
+  background: black;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+  transition: background 1s;
+}
+
+#loveContainer {
+  margin-top: 30px;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-500px); }
+}
+
+.lovePhoto {
+  width: 200px;         
+  margin: 10px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px pink;
+}
